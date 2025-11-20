@@ -1,0 +1,19 @@
+{% extends 'order.html' %}
+
+{% block content %}
+    <h1>Welcome to student info</h1>
+{{student_info}}
+<!-- {% for i in student_info %}
+<h1>{{i.id}},{{i.grade}},{{i.mark}}</h1>
+{% endfor %} -->
+
+
+{{student_info}}
+<h1>{{student_info.id}},{{student_info.grade}},{{student_info.mark}}</h1>
+
+
+
+
+
+{% endblock %}    
+

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee List</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        form {
+            margin-bottom: 20px;
+        }
+
+        input, select, button {
+            padding: 5px 8px;
+            margin-right: 8px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        a {
+            text-decoration: none;
+            color: #007bff;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .flash {
+            padding: 10px;
+            margin-top: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .flash.success {
+            background-color: #d4edda;
+            color: #155724;
+            border-color: #c3e6cb;
+        }
+
+        .flash.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border-color: #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Employee List</h1>
+
+<form method="get">
+    <input type="text" name="search" placeholder="Search by name">
+
+    <select name="department">
+        <option value="">All Departments</option>
+        <option value="developer">Developer</option>
+        <option value="i">i</option>
+        <option value="hhh">hhh</option>
+        <option value="g">g</option>
+    </select>
+
+    <select name="orderby">
+        <option value="">Order by</option>
+        <option value="name">Name</option>
+        <option value="age">Age</option>
+        <option value="department">Department</option>
+    </select>
+
+    <button type="submit">Submit</button>
+</form>
+
+<table>
+    <tr>
+        <th>Employee ID</th>
+        <th>Employee Name</th>
+        <th>Employee Age</th>
+        <th>Employee Department</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for emp in employee %}
+    <tr>
+        <td>{{ emp.id }}</td>
+        <td>{{ emp.name }}</td>
+        <td>{{ emp.age }}</td>
+        <td>{{ emp.department }}</td>
+        <td>
+            <a href="{% url 'employee_update' emp.id %}">Edit</a> |
+            <a href="{% url 'employee_delete' emp.id %}">Delete</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="5">No employees found</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br>
+<a href="{% url 'employeedetails' %}">Add Employee</a>
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="flash {{ message.tags }}">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+</body>
+</html>

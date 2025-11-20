@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee List</title>
+</head>
+<body>
+    <h2>Employee Details</h2>
+
+    
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Salary</th>
+        </tr>
+        {% for emp in employees %}
+        <tr>
+            <td>{{ emp.id }}</td>
+            <td>{{ emp.name }}</td>
+            <td>{{ emp.department }}</td>
+            <td>{{ emp.salary }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">No employees found</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br><hr><br>
+
+    <!-- Filter Form -->
+    <form method="get">
+        {% csrf_token %}
+        <input type="text" name="search" placeholder="Search by name">
+
+        <select name="department"> 
+            <option value="">All Departments</option>
+            <option value="developer">Developer</option>
+            <option value="i">I</option>
+            <option value="hhh">HHH</option>
+            <option value="g">G</option>
+        </select>
+
+        <select name="orderby">
+            <option value="">Order by</option>
+            <option value="name">Name</option>
+            <option value="salary">Salary</option>
+            <option value="department">Department</option>
+        </select>
+
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>

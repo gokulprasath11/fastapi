@@ -1,0 +1,20 @@
+{% extends 'contact.html' %}
+
+{% block content %}
+    <h1>Welcome to product info</h1>
+
+{{product_info}}
+{% for i in product_info %}
+<h1>{{i.id}},{{i.price}},{{i.brand}}</h1>
+{% endfor %}
+
+
+{{product_info}}
+<h1>{{product_info.id}},{{product_info.price}},{{product_info.brand}}</h1>
+
+
+
+{% endblock %}
+
+
+
